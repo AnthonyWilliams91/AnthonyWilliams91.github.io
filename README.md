@@ -1,38 +1,162 @@
-## Welcome to GitHub Pages
+# Claude Code Kanban Board
 
-You can use the [editor on GitHub](https://github.com/AnthonyWilliams91/AnthonyWilliams91.github.io/edit/master/README.md) to maintain and preview the content for your website in Markdown files.
+A powerful, browser-based Kanban board tool designed specifically for managing projects and establishing context between Claude Code sessions.
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+## Features
 
-### Markdown
-### Hello World!
+### Core Functionality
+- **Multiple Boards**: Create and manage multiple project boards
+- **Customizable Columns**: Add, edit, delete, and reorder columns to match your workflow
+- **Drag & Drop**: Intuitive drag-and-drop interface for moving cards between columns
+- **Rich Cards**: Cards support titles, descriptions, priorities, tags, and more
 
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
+### Claude Code Integration
+- **Session Context**: Dedicated session notes area to maintain context between sessions
+- **File References**: Link cards to specific files in your project
+- **Project Documentation**: Keep track of what Claude is working on across sessions
+- **Export/Import**: Share board state between sessions or backup your work
 
-```markdown
-Syntax highlighted code block
+### Card Features
+- **Priority Levels**: High, Medium, Low with visual indicators
+- **Tags**: Categorize and filter cards with custom tags
+- **Session Notes**: Add context-specific notes for Claude Code
+- **File References**: Track which files are related to each task
+- **Timestamps**: Automatic creation and modification tracking
 
-# Header 1
-## Header 2
-### Header 3
+### Data Management
+- **Local Storage**: All data persists in your browser's localStorage
+- **Export**: Download boards as JSON files for backup or sharing
+- **Import**: Import previously exported boards
+- **Search & Filter**: Find cards by text, priority, or tags
 
-- Bulleted
-- List
+## Getting Started
 
-1. Numbered
-2. List
+### Accessing the Tool
+Open `kanban.html` in your web browser. The tool runs entirely in your browser - no server required!
 
-**Bold** and _Italic_ and `Code` text
+### Creating Your First Board
+1. Click "Create Your First Board" or "New Board"
+2. Enter a board name and description
+3. Click "Save"
+4. Your board comes with default columns: Backlog, To Do, In Progress, Done
 
-[Link](url) and ![Image](src)
+### Managing Cards
+1. Click "+ Add Card" in any column
+2. Fill in the card details:
+   - **Title**: Brief description of the task (required)
+   - **Description**: Detailed information about the task
+   - **Priority**: Visual indicator for task importance
+   - **Tags**: Categories like "bug", "feature", "enhancement"
+   - **Session Notes**: Context for Claude Code sessions
+   - **File References**: Related files in your project
+3. Click "Save"
+
+### Moving Cards
+- Drag and drop cards between columns to update their status
+- Cards automatically save their new position
+
+### Session Context
+The Session Context area is perfect for maintaining context with Claude Code:
+- Document current project state
+- List recent changes or decisions
+- Note what Claude should focus on next session
+- Track ongoing discussions or issues
+
+## Use Cases with Claude Code
+
+### Project Planning
+- Break down features into tasks
+- Track implementation progress
+- Document architectural decisions
+
+### Bug Tracking
+- Create cards for each bug
+- Add file references to affected code
+- Track fixes through columns
+
+### Context Continuity
+- Before ending a session, update session notes
+- Document what was completed
+- List next steps for Claude
+- Reference specific files that need attention
+
+### Code Review Workflow
+- Create cards for review items
+- Track review status through columns
+- Document review comments and decisions
+
+## Technical Details
+
+### Browser Compatibility
+- Works in all modern browsers (Chrome, Firefox, Safari, Edge)
+- Requires JavaScript enabled
+- Uses HTML5 Drag and Drop API
+- Data stored in localStorage (typically 5-10MB limit)
+
+### Data Structure
+Boards are stored as JSON with the following structure:
+```json
+{
+  "id": "unique-id",
+  "name": "Board Name",
+  "description": "Board description",
+  "sessionNotes": "Context for Claude",
+  "columns": [
+    {
+      "id": "column-id",
+      "name": "Column Name",
+      "order": 0,
+      "cards": [...]
+    }
+  ]
+}
 ```
 
-For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
+### Files
+- `kanban.html` - Main application interface
+- `kanban.css` - Hacker-themed styling
+- `kanban.js` - Complete application logic
 
-### Jekyll Themes
+## Tips & Best Practices
 
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/AnthonyWilliams91/AnthonyWilliams91.github.io/settings). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
+1. **Regular Backups**: Export your boards regularly using the Export button
+2. **Descriptive Titles**: Use clear, actionable card titles
+3. **Tag Consistently**: Establish a tagging system and stick to it
+4. **Session Notes**: Update before ending each Claude Code session
+5. **File References**: Always link cards to related files
+6. **Archive Completed**: Export and delete old boards to keep things clean
 
-### Support or Contact
+## Keyboard Shortcuts
+- **Drag cards**: Click and hold, then drag
+- **Close modals**: Click outside the modal or use Cancel button
 
-Having trouble with Pages? Check out our [documentation](https://help.github.com/categories/github-pages-basics/) or [contact support](https://github.com/contact) and we’ll help you sort it out.
+## Color Scheme
+The board uses a hacker-inspired color scheme matching the Jekyll theme:
+- Primary: Neon Green (#00ff41)
+- Background: Dark (#0a0e14)
+- Cards: Dark Gray (#161b22)
+- Text: Light Gray (#c9d1d9)
+
+## Troubleshooting
+
+### Data Not Saving
+- Check browser localStorage is enabled
+- Ensure you're not in private/incognito mode
+- Check available storage space
+
+### Import Failed
+- Verify JSON file format is correct
+- Ensure file is a valid board export
+
+### Cards Disappearing
+- Check if filters are active
+- Clear search/filter inputs
+
+## Contributing
+This is an open-source tool. Feel free to modify and enhance it for your needs!
+
+---
+
+## About This Repository
+
+This repository uses GitHub Pages with the Jekyll Hacker theme. The Kanban board tool is a standalone application that requires no server-side processing.

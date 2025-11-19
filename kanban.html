@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Kanban Board</title>
+    <link rel="stylesheet" href="kanban.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗂️ Claude Code Kanban Board</h1>
+            <div class="header-controls">
+                <select id="boardSelector">
+                    <option value="">Select a board...</option>
+                </select>
+                <button id="newBoardBtn" class="btn btn-primary">New Board</button>
+                <button id="exportBtn" class="btn btn-secondary">Export</button>
+                <button id="importBtn" class="btn btn-secondary">Import</button>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+            </div>
+        </header>
+
+        <div id="boardContainer" style="display: none;">
+            <div class="board-header">
+                <div class="board-info">
+                    <h2 id="boardName"></h2>
+                    <p id="boardDescription"></p>
+                </div>
+                <div class="board-actions">
+                    <button id="editBoardBtn" class="btn btn-small">Edit Board</button>
+                    <button id="deleteBoardBtn" class="btn btn-small btn-danger">Delete Board</button>
+                    <button id="addColumnBtn" class="btn btn-primary">+ Add Column</button>
+                </div>
+            </div>
+
+            <div class="session-context">
+                <h3>Session Context</h3>
+                <textarea id="sessionNotes" placeholder="Add context notes for Claude Code sessions..."></textarea>
+                <button id="saveContextBtn" class="btn btn-small btn-primary">Save Context</button>
+            </div>
+
+            <div class="search-filter">
+                <input type="text" id="searchCards" placeholder="Search cards...">
+                <select id="filterPriority">
+                    <option value="">All Priorities</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+                <input type="text" id="filterTags" placeholder="Filter by tags (comma-separated)">
+            </div>
+
+            <div id="kanbanBoard" class="kanban-board"></div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+            <h2>Welcome to Claude Code Kanban Board</h2>
+            <p>Create a new board to get started managing your projects and sessions!</p>
+            <button id="createFirstBoardBtn" class="btn btn-primary btn-large">Create Your First Board</button>
+        </div>
+    </div>
+
+    <!-- Modal for creating/editing boards -->
+    <div id="boardModal" class="modal">
+        <div class="modal-content">
+            <h3 id="boardModalTitle">Create New Board</h3>
+            <form id="boardForm">
+                <label for="boardNameInput">Board Name:</label>
+                <input type="text" id="boardNameInput" required>
+
+                <label for="boardDescInput">Description:</label>
+                <textarea id="boardDescInput" rows="3"></textarea>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" id="cancelBoardBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for creating/editing columns -->
+    <div id="columnModal" class="modal">
+        <div class="modal-content">
+            <h3 id="columnModalTitle">Add Column</h3>
+            <form id="columnForm">
+                <label for="columnNameInput">Column Name:</label>
+                <input type="text" id="columnNameInput" required>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" id="cancelColumnBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for creating/editing cards -->
+    <div id="cardModal" class="modal">
+        <div class="modal-content">
+            <h3 id="cardModalTitle">Create Card</h3>
+            <form id="cardForm">
+                <label for="cardTitleInput">Title:</label>
+                <input type="text" id="cardTitleInput" required>
+
+                <label for="cardDescInput">Description:</label>
+                <textarea id="cardDescInput" rows="3"></textarea>
+
+                <label for="cardPriorityInput">Priority:</label>
+                <select id="cardPriorityInput">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <label for="cardTagsInput">Tags (comma-separated):</label>
+                <input type="text" id="cardTagsInput" placeholder="bug, feature, enhancement">
+
+                <label for="cardSessionNotesInput">Session Notes:</label>
+                <textarea id="cardSessionNotesInput" rows="2" placeholder="Context for Claude Code..."></textarea>
+
+                <label for="cardFileRefsInput">File References (comma-separated):</label>
+                <input type="text" id="cardFileRefsInput" placeholder="src/app.js, tests/test.py">
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" id="cancelCardBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="kanban.js"></script>
+</body>
+</html>
